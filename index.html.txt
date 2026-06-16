@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doon Business Xcelerator | Startup Incubator in Dehradun</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c084fc',
+                            400: '#a855f7',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        accent: {
+                            cyan: '#06b6d4',
+                            teal: '#14b8a6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased overflow-x-hidden">
+
+    <!-- Top Notice / Notification Bar -->
+    <div class="bg-gradient-to-r from-brand-700 via-purple-600 to-accent-cyan text-white text-xs md:text-sm py-2 px-4 text-center font-medium relative z-50">
+        <span>🚀 Cohort 2026 Applications are now open! Apply before the deadline.</span>
+        <button onclick="openApplyModal()" class="underline ml-2 hover:text-yellow-200 transition font-semibold">Apply Now &rarr;</button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" class="sticky top-0 z-40 w-full transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-cyan text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-all duration-300">
+                    <span class="font-extrabold text-xl tracking-tighter">DBX</span>
+                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-teal-400 rounded-full animate-ping"></div>
+                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-teal-400 rounded-full"></div>
+                </div>
+                <div>
+                    <span class="block font-extrabold text-lg tracking-tight bg-gradient-to-r from-slate-900 via-brand-800 to-brand-600 dark:from-white dark:via-purple-200 dark:to-accent-cyan bg-clip-text text-transparent">Doon Business Xcelerator</span>
+                    <span class="block text-[10px] uppercase tracking-widest font-bold text-slate-500 dark:text-slate-400">DBS Global University</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+                <a href="#programs" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Programs</a>
+                <a href="#portfolio" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Portfolio</a>
+                <a href="#leadership" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Leadership</a>
+                <a href="#ecosystem" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Ecosystem</a>
+                <a href="#cloudflare-guide" class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-full font-medium flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i class="fa-brands fa-cloudflare text-orange-500"></i> Cloudflare Page
+                </a>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition duration-200" aria-label="Toggle Theme">
+                    <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                    <i id="theme-toggle-light-icon" class="fa-solid fa-sun"></i>
+                </button>
+                <!-- Apply Now Trigger Button -->
+                <button onclick="openApplyModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700 hover:shadow-lg hover:shadow-brand-500/25 transition duration-300 transform active:scale-95">
+                    Apply Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="flex items-center space-x-3 md:hidden">
+                <!-- Theme Toggle Mobile -->
+                <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300" aria-label="Toggle Theme">
+                    <i id="theme-toggle-dark-icon-mob" class="fa-solid fa-moon hidden"></i>
+                    <i id="theme-toggle-light-icon-mob" class="fa-solid fa-sun"></i>
+                </button>
+                <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-3">
+                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About DBX</a>
+                <a href="#programs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Incubation Programs</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Startup Portfolio</a>
+                <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Leadership Team</a>
+                <a href="#ecosystem" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Ecosystem & Funding</a>
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-900">
+                    <button onclick="openApplyModal(); toggleMobileMenu();" class="w-full text-center px-4 py-3 rounded-lg text-base font-bold text-white bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700">
+                        Apply for Incubation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-10 pb-20 md:py-32 overflow-hidden">
+        <!-- Background decorative ambient lights -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500/10 dark:bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-accent-cyan/10 dark:bg-accent-cyan/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Core Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-100 dark:bg-brand-950/80 border border-brand-300/30 text-brand-700 dark:text-brand-300 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-sparkles text-amber-500 animate-pulse"></i>
+                        <span>From Campus to CEO</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Incubating Ideas,<br>
+                        <span class="bg-gradient-to-r from-brand-600 via-purple-600 to-accent-cyan bg-clip-text text-transparent">Accelerating Business.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        DBX is the collision zone for innovators, disruptors, and future leaders of the Doon Valley. Built as the entrepreneurial pulse of DBS Global University, we turn student and regional ideas into elite market-ready entities.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="openApplyModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-600 via-purple-600 to-accent-cyan hover:shadow-lg hover:shadow-brand-500/25 transition duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                            <span>Apply for Incubation</span>
+                            <i class="fa-solid fa-rocket"></i>
+                        </button>
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition duration-300 flex items-center justify-center gap-2">
+                            <span>View Portfolio</span>
+                            <i class="fa-solid fa-briefcase"></i>
+                        </a>
+                    </div>
+
+                    <!-- Key Partners / Eco badges -->
+                    <div class="pt-8">
+                        <p class="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-slate-500 mb-3">Eco-System Supported by</p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 opacity-60 dark:opacity-50">
+                            <span class="font-extrabold text-slate-700 dark:text-slate-300 text-lg flex items-center gap-1.5"><i class="fa-solid fa-server text-sm"></i> Samsung Connect</span>
+                            <span class="font-extrabold text-slate-700 dark:text-slate-300 text-lg flex items-center gap-1.5"><i class="fa-solid fa-tv text-sm"></i> Videocon Partners</span>
+                            <span class="font-extrabold text-slate-700 dark:text-slate-300 text-lg flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-sm"></i> DGU Global</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Stats Block -->
+                <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/20 to-accent-cyan/20 rounded-3xl transform rotate-2 blur-sm pointer-events-none"></div>
+                    <div class="relative bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                            <span class="font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span> DBX Metrics Realtime
+                            </span>
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-widest">Active</span>
+                        </div>
+
+                        <!-- Stats grid with automatic count loader -->
+                        <div class="grid grid-cols-2 gap-6">
+                            <!-- Stat Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900">
+                                <span class="block text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-wider">Startups</span>
+                                <span class="text-3xl font-extrabold text-slate-950 dark:text-white mt-1 block tracking-tight" id="count-startups">0</span>
+                                <span class="text-[10px] text-teal-600 dark:text-teal-400 font-bold flex items-center gap-1 mt-1">
+                                    <i class="fa-solid fa-arrow-trend-up"></i> Active & Growing
+                                </span>
+                            </div>
+                            <!-- Stat Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900">
+                                <span class="block text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-wider">Valuation</span>
+                                <span class="text-3xl font-extrabold text-slate-950 dark:text-white mt-1 block tracking-tight" id="count-valuation">₹0Cr+</span>
+                                <span class="text-[10px] text-teal-600 dark:text-teal-400 font-bold flex items-center gap-1 mt-1">
+                                    <i class="fa-solid fa-circle-check"></i> Ecosystem Value
+                                </span>
+                            </div>
+                            <!-- Stat Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900">
+                                <span class="block text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-wider">Mentors</span>
+                                <span class="text-3xl font-extrabold text-slate-950 dark:text-white mt-1 block tracking-tight" id="count-mentors">0</span>
+                                <span class="text-[10px] text-brand-600 dark:text-brand-400 font-bold flex items-center gap-1 mt-1">
+                                    <i class="fa-solid fa-star"></i> Industry Titans
+                                </span>
+                            </div>
+                            <!-- Stat Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900">
+                                <span class="block text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-wider">Jobs Created</span>
+                                <span class="text-3xl font-extrabold text-slate-950 dark:text-white mt-1 block tracking-tight" id="count-jobs">0</span>
+                                <span class="text-[10px] text-accent-cyan font-bold flex items-center gap-1 mt-1">
+                                    <i class="fa-solid fa-people-carry-box"></i> Direct Employment
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Mini callout inside Hero Stats -->
+                        <div class="mt-6 p-4 rounded-2xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-100 dark:border-brand-900/30 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">DBX Seed Grant Available</h4>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Up to ₹5 Lakhs equity-free grant for top 3 student startups every year.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION & CAMPUS (ABOUT SECTION) -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-extrabold text-brand-600 dark:text-brand-400">DBS Global University</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">The Entrepreneurial Heartbeat of Doon Valley</h3>
+                <p class="text-slate-600 dark:text-slate-400">Connecting student founders with global venture capital networks and industry leadership ecosystems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Interactive Video/Graphic placeholder with rich visual layout -->
+                <div class="space-y-6">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] bg-slate-950 shadow-2xl border border-slate-200/20 group">
+                        <!-- Custom styled graphic displaying the tech campus network -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-900/40 to-slate-950 mix-blend-multiply"></div>
+                        <div class="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white border border-white/10 self-start">Selaqui Industrial Hub</span>
+                            
+                            <div class="space-y-2">
+                                <h4 class="text-xl md:text-2xl font-bold text-white">40-Acre Tech-Enabled Campus</h4>
+                                <p class="text-xs md:text-sm text-slate-300">Nestled in the foothills of Dehradun, DBX provides deep-tech research infrastructure, modern laboratories, and collaborative workspaces.</p>
+                            </div>
+                        </div>
+                        <!-- Decorative SVG grid nodes overlay -->
+                        <svg class="absolute inset-0 w-full h-full text-brand-500/20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="campus-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                                    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#campus-grid)" />
+                            <circle cx="50%" cy="50%" r="60" fill="none" stroke="currentColor" stroke-width="1" class="animate-pulse" />
+                        </svg>
+                    </div>
+
+                    <!-- Highlight Feature Boxes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white text-sm">Industry Core</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Situated directly inside Selaqui Industrial Hub for raw corporate exposure.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-users-gear text-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white text-sm">Real-World Mentors</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Connect with 50+ founders, angel investors, and domain specialists.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Detailed copywriting -->
+                <div class="space-y-6">
+                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Built on a Legacy of Excellence</h4>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm md:text-base">
+                        Nestled in a sprawling, ultra-modern tech campus, <strong>Doon Business Xcelerator (DBX)</strong> isn’t just an incubator—it’s a dynamic launchpad. We utilize the vast intellectual, infrastructural, and network-backed assets of <strong>DBS Global University (DGU)</strong>.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm md:text-base">
+                        Recognized globally for our industry-integrated curricula, DBX bridges academic research and enterprise development. We couple our student innovators directly with global technology leaders (including strategic connections with giants like Samsung and Videocon) to fast-track product testing, distribution, and go-to-market.
+                    </p>
+                    
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white text-sm">Rapid Business Validation</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A fast-paced program architecture engineered to build, pivot, and launch MVPs quickly.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white text-sm">Venture Capital Introductions</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Active connections to Dehradun, Delhi NCR, and global angel groups for early seed injections.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THREE PROGRAM TRACKS (SPARK, SCALE, VIRTUAL) -->
+    <section id="programs" class="py-20 bg-slate-50 dark:bg-slate-950 relative overflow-hidden">
+        <!-- background dynamic blur glow -->
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-extrabold text-brand-600 dark:text-brand-400">Our Programs</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Structured Tracks for Every Stage</h3>
+                <p class="text-slate-600 dark:text-slate-400">Choose the track that fits your company's current development stage.</p>
+            </div>
+
+            <!-- The Grid of 3 Programs -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Track 1: Spark (Pre-Incubation) -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/50 dark:border-slate-800 shadow-sm hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">Pre-Incubation</span>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Spark Track</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 uppercase font-bold tracking-widest">3-Month Bootcamp</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4 text-sm leading-relaxed">
+                            For student and aspiring founders with just an idea. We structure your raw concepts into clean, validated, and functional prototypes.
+                        </p>
+                        
+                        <!-- Track Highlights -->
+                        <ul class="mt-6 space-y-3 text-xs md:text-sm">
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Ideation Workshops
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Access to Office Space & Labs
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Industry Mentor Matching
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openApplyModal('Spark')" class="w-full text-center py-3 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors">
+                            Apply for Spark
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Track 2: Scale (Incubation) - Featured -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border-2 border-brand-500 dark:border-brand-400 shadow-xl relative flex flex-col justify-between group transform md:-translate-y-2">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-purple-600 text-white text-xs uppercase font-extrabold tracking-widest px-4 py-1.5 rounded-full shadow-md shadow-brand-500/20">
+                        Most Popular
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-6 mt-2">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold animate-pulse">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-wider bg-brand-500/10 text-brand-500 border border-brand-500/20">Incubation</span>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Scale Track</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 uppercase font-bold tracking-widest">Growth Phase</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4 text-sm leading-relaxed">
+                            Designed for operational startups with a validated Minimum Viable Product (MVP). We accelerate client acquisition, legal structure, and go-to-market.
+                        </p>
+                        
+                        <!-- Track Highlights -->
+                        <ul class="mt-6 space-y-3 text-xs md:text-sm">
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Dedicated Premium Office Space
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Comprehensive Legal & Tax Help
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Free Cloud Credits (AWS/Azure)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openApplyModal('Scale')" class="w-full text-center py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-brand-600 to-purple-600 text-white hover:from-brand-700 hover:to-purple-700 hover:shadow-md transition">
+                            Apply for Scale
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Track 3: Virtual Track -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/50 dark:border-slate-800 shadow-sm hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-12 h-12 rounded-2xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-wider bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/20">Remote</span>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Virtual Track</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 uppercase font-bold tracking-widest">Alumni & Remote Founders</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4 text-sm leading-relaxed">
+                            For alumni, geographic, or part-time entrepreneurs who cannot be physically present in Dehradun. Get full access to our mentorship network remotely.
+                        </p>
+                        
+                        <!-- Track Highlights -->
+                        <ul class="mt-6 space-y-3 text-xs md:text-sm">
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Monthly Curated Investor Calls
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Remote Mentoring Slots
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                <i class="fa-solid fa-circle-check text-brand-500"></i> Digital Portal Resource Library
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openApplyModal('Virtual')" class="w-full text-center py-3 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors">
+                            Apply for Virtual
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE QUIZ: PROGRAM MATCHING TOOL -->
+            <div class="mt-16 max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/50 dark:border-slate-800 p-6 md:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-6 mb-6 gap-4">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-brand-500"></i> Find Your Program Match
+                        </h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Not sure which track aligns with your business phase? Use our smart matcher.</p>
+                    </div>
+                    <button onclick="resetProgramMatcher()" class="text-xs text-brand-600 dark:text-brand-400 font-semibold hover:underline">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Selection
+                    </button>
+                </div>
+
+                <!-- Interactive State Selector -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Do you have a working prototype (MVP) or just an idea?</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button id="btn-matcher-idea" onclick="selectMatcher('idea')" class="px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group">
+                                <span class="block font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-500">Just an Idea</span>
+                                <span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">Concept phase, researching product-market fit.</span>
+                            </button>
+                            <button id="btn-matcher-product" onclick="selectMatcher('product')" class="px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group">
+                                <span class="block font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-500">Working Product / MVP</span>
+                                <span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">Ready prototype, initial users, or making revenue.</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Recommendation Area -->
+                    <div id="matcher-recommendation" class="hidden p-5 rounded-2xl bg-brand-50/50 dark:bg-brand-950/25 border border-brand-100 dark:border-brand-900/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 text-center sm:text-left">
+                            <div class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-circle-check text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest block">Recommended Program</span>
+                                <h5 class="text-lg font-extrabold text-slate-950 dark:text-white mt-0.5" id="matcher-recommendation-title">Spark (Pre-Incubation)</h5>
+                            </div>
+                        </div>
+                        <button onclick="triggerApplicationFromQuiz()" class="px-6 py-3 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 transition">
+                            Start Application <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3">
+                    <h2 class="text-xs uppercase tracking-widest font-extrabold text-brand-600 dark:text-brand-400">Success Stories</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Our Startup Portfolio</h3>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-xl">Meet the ambitious disruptors emerging from DBS Global University.</p>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap items-center gap-2" id="portfolio-filters">
+                    <button onclick="filterPortfolio('all')" class="portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-brand-600 text-white" data-filter="all">All Sectors</button>
+                    <button onclick="filterPortfolio('AgriTech')" class="portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-filter="AgriTech">AgriTech</button>
+                    <button onclick="filterPortfolio('EdTech')" class="portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-filter="EdTech">EdTech</button>
+                    <button onclick="filterPortfolio('FinTech')" class="portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-filter="FinTech">FinTech</button>
+                    <button onclick="filterPortfolio('Sustainability')" class="portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-filter="Sustainability">Sustainability</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Portfolio Card 1 -->
+                <div class="portfolio-item bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 transition-all duration-300 hover:shadow-lg flex flex-col justify-between" data-category="AgriTech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AgriTech</span>
+                            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Seed Raised: ₹25L</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">AgriTech Solutions</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 uppercase mt-0.5 font-bold tracking-wider">Founder: Rahul Singh (MBA '23)</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed italic">
+                            "Uber for tractors in rural Uttarakhand. Empowering thousands of small-scale farmers in the mountains."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-900 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-400">Cohort: Spark 2023</span>
+                        <span class="font-bold text-emerald-500"><i class="fa-solid fa-circle-check"></i> Operational</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio Card 2 -->
+                <div class="portfolio-item bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 transition-all duration-300 hover:shadow-lg flex flex-col justify-between" data-category="EdTech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-widest bg-blue-500/10 text-blue-500 border border-blue-500/20">EdTech</span>
+                            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Grant Raised: ₹5L</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">EduHive</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 uppercase mt-0.5 font-bold tracking-wider">Founder: Priya Sharma (BBA '24)</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed italic">
+                            "Gamified, bite-sized learning platforms specifically mapped to commerce and corporate finance curricula."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-900 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-400">Cohort: Scale 2024</span>
+                        <span class="font-bold text-teal-500"><i class="fa-solid fa-chart-line"></i> Rapid Growth</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio Card 3 -->
+                <div class="portfolio-item bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 transition-all duration-300 hover:shadow-lg flex flex-col justify-between" data-category="FinTech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-widest bg-purple-500/10 text-purple-500 border border-purple-500/20">FinTech</span>
+                            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Monthly Recurring: ₹1.5L</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">FinTrack</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 uppercase mt-0.5 font-bold tracking-wider">Founder: Amit Verma (PGDM '22)</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed italic">
+                            "AI-based automated receipt sorting and tax-ready ledger tracking tools for small-to-medium retailers."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-400">Cohort: Scale 2023</span>
+                        <span class="font-bold text-purple-500"><i class="fa-solid fa-wallet"></i> Profitable</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio Card 4 -->
+                <div class="portfolio-item bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 transition-all duration-300 hover:shadow-lg flex flex-col justify-between" data-category="Sustainability">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-extrabold tracking-widest bg-amber-500/10 text-amber-500 border border-amber-500/20">Sustainability</span>
+                            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Grant Raised: ₹10L</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">EcoCycle</h4>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 uppercase mt-0.5 font-bold tracking-wider">Founder: Rohan Mehta (B.Tech '24)</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed italic">
+                            "Converting local agricultural stubble and waste into premium bio-compostable packaging for logistics."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-400">Cohort: Spark 2024</span>
+                        <span class="font-bold text-emerald-500"><i class="fa-solid fa-seedling"></i> Green-Certified</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MEET THE VISIONARIES (LEADERSHIP SECTION) -->
+    <section id="leadership" class="py-20 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-extrabold text-brand-600 dark:text-brand-400">Our Leadership</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Meet the Driving Force behind DBX</h3>
+                <p class="text-slate-600 dark:text-slate-400">Combining visionary executive administration with active venture capital network excellence.</p>
+            </div>
+
+            <!-- Leadership Grid (Now featuring Mr. Amresh Sinha as CEO in a beautifully structured balanced grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Leader 1: Amresh Sinha (CEO) -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-brand-500/30 dark:border-brand-500/20 text-center flex flex-col justify-between group shadow-lg shadow-brand-500/5 relative">
+                    <div class="absolute -top-3 right-4 bg-brand-600 text-white text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full">
+                        Executive
+                    </div>
+                    <div class="space-y-4">
+                        <!-- Custom Styled Photo Avatar using inline CSS gradients and glowing rings representing the leader -->
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-brand-600 via-purple-600 to-accent-cyan p-1 mx-auto shadow-md relative group-hover:scale-105 transition-transform duration-300">
+                            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                                <span class="text-white text-3xl font-extrabold tracking-wider">AS</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-950 dark:text-white">Mr. Amresh Sinha</h4>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 uppercase font-bold tracking-widest mt-0.5">DBX CEO</p>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed italic">
+                            "Directing operational scaling, commercialization programs, and executing standard compliance to foster a self-sufficient ecosystem of student disruption."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-3">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="Twitter Profile"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Leader 2: Mr. Mohit Aggarwal -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/50 dark:border-slate-800 text-center flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-slate-400 to-slate-600 p-1 mx-auto shadow-md relative group-hover:scale-105 transition-transform duration-300">
+                            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                                <span class="text-white text-3xl font-extrabold tracking-wider">MA</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-950 dark:text-white">Mr. Mohit Aggarwal</h4>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 uppercase font-bold tracking-widest mt-0.5">Chairman & Founder</p>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed italic">
+                            "The visionary mastermind behind the DBS Global University Group, dedicating capital resources to seed high-performance regional research."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-3">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="Twitter Profile"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Leader 3: Ms. Kanaee Aggarwal -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/50 dark:border-slate-800 text-center flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-400 to-pink-600 p-1 mx-auto shadow-md relative group-hover:scale-105 transition-transform duration-300">
+                            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                                <span class="text-white text-3xl font-extrabold tracking-wider">KA</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-950 dark:text-white">Ms. Kanaee Aggarwal</h4>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 uppercase font-bold tracking-widest mt-0.5">Trustee & Mentor</p>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed italic">
+                            "Ex-Goldman Sachs & experienced Angel Investor. Connecting DBX student founders directly with elite Mumbai, Bangalore, and Delhi VC corridors."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-3">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="Twitter Profile"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Leader 4: Dr. Sanjay Jasola -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/50 dark:border-slate-800 text-center flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-accent-cyan to-accent-teal p-1 mx-auto shadow-md relative group-hover:scale-105 transition-transform duration-300">
+                            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                                <span class="text-white text-3xl font-extrabold tracking-wider">SJ</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-950 dark:text-white">Dr. Sanjay Jasola</h4>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 uppercase font-bold tracking-widest mt-0.5">Vice Chancellor</p>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed italic">
+                            "Steering DBS Global University with a primary focus on research integration, global alliances, and holistic venture development."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-3">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition flex items-center justify-center text-xs" aria-label="Twitter Profile"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE "BOOK A MENTOR" APPOINTMENT WIDGET -->
+            <div id="mentor-booking-section" class="mt-16 max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/50 dark:border-slate-800 p-6 md:p-8 shadow-sm">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">Book a Mentor Session</span>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-3">Book an Office Hour Slot</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Select a verified mentor to discuss strategy, validation, or compliance models.</p>
+                </div>
+
+                <form id="mentor-booking-form" onsubmit="handleMentorBooking(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">1. Choose Your Mentor</label>
+                            <select id="mentor-select" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm">
+                                <option value="Mr. Amresh Sinha">Mr. Amresh Sinha (DBX CEO / Operational Scaling)</option>
+                                <option value="Ms. Kanaee Aggarwal">Ms. Kanaee Aggarwal (VC / Funding Intro)</option>
+                                <option value="Mr. Mohit Aggarwal">Mr. Mohit Aggarwal (Ecosystem Validation)</option>
+                                <option value="Selaqui Hub Industry Expert">Selaqui Hub Advisor (Industrial/Manufacturing Scale)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">2. Preferred Date</label>
+                            <input type="date" id="mentor-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">3. Time Slot</label>
+                            <select id="mentor-slot" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm">
+                                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
+                                <option value="02:30 PM - 03:30 PM">02:30 PM - 03:30 PM</option>
+                                <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">4. Main Discussion Subject</label>
+                            <input type="text" id="mentor-subject" placeholder="e.g. Pitch deck review or legal formation" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-xs text-slate-400">All sessions are conducted inside DBX Boardroom or Zoom.</span>
+                        <button type="submit" class="px-6 py-3 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 transition">
+                            Book Slot <i class="fa-solid fa-calendar-check ml-1"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Mentor Success Alert Box -->
+                <div id="booking-success-alert" class="hidden mt-4 p-4 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200/50 text-teal-800 dark:text-teal-400">
+                    <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Session Booked Successfully!</p>
+                    <p class="text-xs mt-1">We have sent a calendar invite with confirmation details to your registered email address.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FUNDING & SUPPORT (ECOSYSTEM) -->
+    <section id="ecosystem" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Core Ecosystem Copy -->
+                <div class="space-y-6">
+                    <h2 class="text-xs uppercase tracking-widest font-extrabold text-brand-600 dark:text-brand-400">Ecosystem & Capital</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Growth Strategy & Investor Access</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed">
+                        Lack of early capital shouldn't kill a great idea. At Doon Business Xcelerator, we supply strategic funding mechanisms to help you cross the seed-funding valley of death.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                            <span class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-gift"></i>
+                            </span>
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base">DBX Seed Grants</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Up to ₹5 Lakhs equity-free grant awarded annually to high-performing student startups.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                            <span class="w-10 h-10 rounded-xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </span>
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base">Angel Network Connect</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Direct pipeline to active Dehradun and Delhi NCR Angel networks to pitch your curated decks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Funding Pipeline Visualizer -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-accent-cyan/10 rounded-3xl blur-md pointer-events-none"></div>
+                    <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800 rounded-3xl p-6 md:p-8">
+                        <h4 class="text-lg font-bold text-slate-950 dark:text-white tracking-tight mb-4">Funding & Incubation Milestones</h4>
+                        
+                        <!-- Timeline Pipeline -->
+                        <div class="space-y-6">
+                            
+                            <!-- Milestone Step 1 -->
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">1</span>
+                                    <span class="w-0.5 h-full bg-slate-200 dark:bg-slate-800"></span>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-950 dark:text-white">Spark Phase</h5>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Idea refinement, market validations, initial customer discovery workshops.</p>
+                                </div>
+                            </div>
+
+                            <!-- Milestone Step 2 -->
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <span class="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-bold">2</span>
+                                    <span class="w-0.5 h-full bg-slate-200 dark:bg-slate-800"></span>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-950 dark:text-white">DBX Micro-Grants</h5>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Application validation to receive equity-free micro-seed funding to build your MVP.</p>
+                                </div>
+                            </div>
+
+                            <!-- Milestone Step 3 -->
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <span class="w-8 h-8 rounded-full bg-accent-cyan text-white flex items-center justify-center text-xs font-bold">3</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-950 dark:text-white">Angel Series Pitches</h5>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Demo Day presentation to active venture groups to trigger operational scale.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Policy trigger link -->
+                        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+                            <button onclick="openPolicyModal()" class="text-xs text-brand-600 dark:text-brand-400 font-bold hover:underline">
+                                <i class="fa-solid fa-file-shield"></i> Read DBX Incubation Policy Guidelines
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLOUDFLARE HOSTING & LAUNCH GUIDE -->
+    <section id="cloudflare-guide" class="py-16 bg-slate-100 dark:bg-slate-950 border-t border-slate-200/50 dark:border-slate-900/60 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white rounded-3xl p-6 md:p-10 border border-slate-800 shadow-xl">
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-brands fa-cloudflare text-4xl text-orange-500"></i>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold">Instant Cloudflare Pages Deploy</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">A fast and secure guide to host this webpage on Cloudflare.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-300">
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <span class="block text-xs font-bold text-orange-400 uppercase tracking-wider mb-2">Step 1: Save File</span>
+                        <p class="text-xs">Save the code generated below on your desktop as <code class="bg-black/40 text-yellow-300 px-1 py-0.5 rounded font-mono">index.html</code>.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <span class="block text-xs font-bold text-orange-400 uppercase tracking-wider mb-2">Step 2: Upload Pages</span>
+                        <p class="text-xs">Log in to Cloudflare. Go to **Workers & Pages**, click **Create Project**, then choose **Direct Upload**.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <span class="block text-xs font-bold text-orange-400 uppercase tracking-wider mb-2">Step 3: Point Domain</span>
+                        <p class="text-xs">Drag and drop the folder with your <code class="font-mono text-yellow-300">index.html</code>. Connect your domain with 1-click DNS configuration!</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                    <span>⚡ Features unlimited bandwidth, worldwide CDN routing, and free SSL.</span>
+                    <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl font-bold bg-white text-slate-900 hover:bg-slate-100 transition">
+                        Go to Cloudflare Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Col 1: Brand details -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-cyan text-white flex items-center justify-center font-extrabold text-sm shadow">
+                            DBX
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-base tracking-tight">Doon Business Xcelerator</span>
+                            <span class="block text-[9px] uppercase tracking-wider text-slate-400">DBS Global University</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Socio-economic startup incubation launchpad accelerating the future of business across the Uttarakhand mountains and beyond.
+                    </p>
+                </div>
+
+                <!-- Col 2: Programs -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest font-bold text-slate-400 mb-4">Our Tracks</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><a href="#programs" class="hover:text-brand-400 transition">Spark Pre-Incubation</a></li>
+                        <li><a href="#programs" class="hover:text-brand-400 transition">Scale Incubation</a></li>
+                        <li><a href="#programs" class="hover:text-brand-400 transition">Virtual Remote Track</a></li>
+                        <li><a href="#portfolio" class="hover:text-brand-400 transition">Startup Showcase Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Resources -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest font-bold text-slate-400 mb-4">Ecosystem Policy</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><button onclick="openApplyModal()" class="hover:text-brand-400 transition text-left">Apply for Cohort 2026</button></li>
+                        <li><button onclick="openPolicyModal()" class="hover:text-brand-400 transition text-left">Incubation Policy & IP</button></li>
+                        <li><a href="#mentor-booking-section" class="hover:text-brand-400 transition">Book a Mentor Slot</a></li>
+                        <li><a href="https://doonbusinessschool.com" target="_blank" rel="noopener" class="hover:text-brand-400 transition">DBS Global Campus Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact -->
+                <div class="space-y-2">
+                    <h4 class="text-xs uppercase tracking-widest font-bold text-slate-400 mb-4">Contact Info</h4>
+                    <p class="text-xs text-slate-300 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot mt-0.5 text-brand-500"></i>
+                        <span>DBS Campus, Selaqui Industrial Area, Dehradun, Uttarakhand, India.</span>
+                    </p>
+                    <p class="text-xs text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-brand-500"></i>
+                        <a href="mailto:dbx@dbxincubator.in" class="hover:underline">dbx@dbxincubator.in</a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Doon Business Xcelerator (DBX). All Rights Reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:underline">Terms of Use</a>
+                    <span>&middot;</span>
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <span>&middot;</span>
+                    <button onclick="openPolicyModal()" class="hover:underline">IP Policy</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE "APPLY FOR INCUBATION" MULTI-STEP MODAL -->
+    <div id="apply-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl transition-all duration-300 scale-95 opacity-0" id="apply-modal-content">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h4 class="text-xl font-extrabold text-slate-950 dark:text-white tracking-tight">Apply for Incubation</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cohort Enrollment Application Form</p>
+                </div>
+                <button onclick="closeApplyModal()" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Multi-step Wizard -->
+            <form id="apply-form" onsubmit="handleApplySubmit(event)" class="p-6 space-y-6">
+                <!-- Progress Indicators -->
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <span id="step-label-1" class="text-brand-600 dark:text-brand-400">1. Founders Profile</span>
+                    <span id="step-label-2">2. Concept Details</span>
+                    <span id="step-label-3">3. Review & Submit</span>
+                </div>
+
+                <!-- STEP 1: FOUNDERS PROFILE -->
+                <div id="step-pane-1" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Primary Founder Name *</label>
+                            <input type="text" id="founder-name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Primary Email *</label>
+                            <input type="email" id="founder-email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Contact Number *</label>
+                            <input type="tel" id="founder-phone" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Are you associated with DBS Group? *</label>
+                            <select id="founder-association" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                <option value="Current Student">Current DBS/DGU Student</option>
+                                <option value="DBS Alumni">DBS Alumni / Graduate</option>
+                                <option value="External Innovator">External Dehradun / Regional Founder</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-4">
+                        <button type="button" onclick="goToStep(2)" class="px-6 py-3 rounded-xl font-bold text-white bg-brand-600 text-sm transition">
+                            Next Stage <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: CONCEPT DETAILS -->
+                <div id="step-pane-2" class="space-y-4 hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Proposed Startup/Idea Name *</label>
+                            <input type="text" id="startup-name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Primary Sector *</label>
+                            <select id="startup-sector" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                <option value="AgriTech">AgriTech</option>
+                                <option value="EdTech">EdTech</option>
+                                <option value="FinTech">FinTech</option>
+                                <option value="Sustainability">Sustainability</option>
+                                <option value="E-Commerce">E-Commerce</option>
+                                <option value="Deep Tech / AI">Deep Tech / AI</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Elevator Pitch (Describe your concept in 1 line) *</label>
+                        <input type="text" id="startup-pitch" required placeholder="e.g. Uber for tractors in rural Uttarakhand" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">What is the problem you are solving? *</label>
+                        <textarea id="startup-problem" required rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-brand-500 no-scrollbar"></textarea>
+                    </div>
+                    <div class="flex justify-between pt-4">
+                        <button type="button" onclick="goToStep(1)" class="px-6 py-3 rounded-xl font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 text-sm transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Back
+                        </button>
+                        <button type="button" onclick="goToStep(3)" class="px-6 py-3 rounded-xl font-bold text-white bg-brand-600 text-sm transition">
+                            Review <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: REVIEW & CONFIRM -->
+                <div id="step-pane-3" class="space-y-4 hidden">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 text-xs space-y-2">
+                        <h5 class="font-bold text-slate-900 dark:text-white uppercase tracking-wider">Confirm Application Summary</h5>
+                        <div class="grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-900">
+                            <span>Founder: <strong id="summary-founder" class="text-slate-900 dark:text-white"></strong></span>
+                            <span>Association: <strong id="summary-association" class="text-slate-900 dark:text-white"></strong></span>
+                            <span>Startup: <strong id="summary-startup" class="text-slate-900 dark:text-white"></strong></span>
+                            <span>Sector: <strong id="summary-sector" class="text-slate-900 dark:text-white"></strong></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2 pt-2">
+                        <input type="checkbox" id="accept-policy" required class="mt-1 shrink-0 rounded text-brand-600 focus:ring-brand-500">
+                        <label for="accept-policy" class="text-xs text-slate-500 dark:text-slate-400">
+                            I verify that the above information is accurate and I accept the Doon Business Xcelerator's Intellectual Property and Incubation guidelines.
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button type="button" onclick="goToStep(2)" class="px-6 py-3 rounded-xl font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 text-sm transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Back
+                        </button>
+                        <button type="submit" class="px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700 text-sm transition">
+                            Submit Application <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Submission Success Screen -->
+            <div id="apply-success-pane" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 bg-teal-100 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="text-2xl font-extrabold text-slate-950 dark:text-white">Application Received!</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+                    Excellent! Your application to Doon Business Xcelerator has been submitted. Our investment and advisory committee will review your file and respond to your email.
+                </p>
+                <div class="pt-4 flex justify-center gap-4">
+                    <button onclick="closeApplyModal()" class="px-6 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition text-xs">
+                        Close Portal Window
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- INCUBATION POLICY MODAL -->
+    <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl transition-all duration-300 scale-95 opacity-0" id="policy-modal-content">
+            <div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+                <h4 class="text-lg font-bold text-slate-950 dark:text-white">DBX Incubation & Intellectual Property Policy</h4>
+                <button onclick="closePolicyModal()" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-xs text-slate-600 dark:text-slate-400 leading-relaxed no-scrollbar">
+                <p class="font-bold text-slate-900 dark:text-white">1. Core Objective</p>
+                <p>The DBX Policy promotes tech commercialization and student-driven innovation across the region. We align student research directly with commercial markets under structured legal guidance.</p>
+                
+                <p class="font-bold text-slate-900 dark:text-white">2. Equity Sharing Framework</p>
+                <p>DGU may structure minor equity stakes (ranging from 1% to 3%) or revenue-sharing agreements on student startups using proprietary university infrastructure or receiving direct capital seed-grants.</p>
+
+                <p class="font-bold text-slate-900 dark:text-white">3. IP ownership</p>
+                <p>Intellectual Property created solely by student-founders remains private property of the respective startup. Core research models built inside DGU Labs using university-funded resources undergo shared royalties.</p>
+                
+                <p class="font-bold text-slate-900 dark:text-white">4. Space & Hardware Utilization</p>
+                <p>Incubated teams must maintain proper discipline, Selaqui code of conducts, and clean operational models to retain premium workspace licenses.</p>
+            </div>
+            <div class="p-6 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <button onclick="closePolicyModal()" class="px-5 py-2.5 rounded-xl font-bold bg-brand-600 text-white text-xs hover:bg-brand-700 transition">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE INTERACTIVE JAVASCRIPT STATE ENGINE -->
+    <script>
+        // Realtime stats count-up animation
+        function animateCounter(id, start, end, duration, prefix = '', suffix = '') {
+            let obj = document.getElementById(id);
+            if (!obj) return;
+            let current = start;
+            let range = end - start;
+            let increment = end > start ? 1 : -1;
+            let step = Math.abs(Math.floor(duration / range));
+            let timer = setInterval(() => {
+                current += increment;
+                obj.textContent = prefix + current + suffix;
+                if (current === end) {
+                    clearInterval(timer);
+                }
+            }, step);
+        }
+
+        // Initialize state on DOM ready
+        window.onload = function() {
+            // Count up stats simulated on page load
+            setTimeout(() => {
+                animateCounter('count-startups', 0, 40, 1500, '', '+');
+                animateCounter('count-valuation', 0, 25, 2000, '₹', 'Cr+');
+                animateCounter('count-mentors', 0, 50, 1500, '', '+');
+                animateCounter('count-jobs', 0, 300, 1000, '', '+');
+            }, 300);
+
+            // Set today as minimum date on mentor scheduler
+            const dateInput = document.getElementById('mentor-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+        };
+
+        // Header scroll styles
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'bg-white/95', 'dark:bg-slate-950/95');
+                header.classList.remove('bg-white/80', 'dark:bg-slate-950/80');
+            } else {
+                header.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-slate-950/95');
+                header.classList.add('bg-white/80', 'dark:bg-slate-950/80');
+            }
+        });
+
+        // Theme Toggle Engines
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleBtnMob = document.getElementById('theme-toggle-mobile');
+        
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                document.getElementById('theme-toggle-light-icon').classList.remove('hidden');
+                document.getElementById('theme-toggle-dark-icon').classList.add('hidden');
+                document.getElementById('theme-toggle-light-icon-mob').classList.remove('hidden');
+                document.getElementById('theme-toggle-dark-icon-mob').classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                document.getElementById('theme-toggle-light-icon').classList.add('hidden');
+                document.getElementById('theme-toggle-dark-icon').classList.remove('hidden');
+                document.getElementById('theme-toggle-light-icon-mob').classList.add('hidden');
+                document.getElementById('theme-toggle-dark-icon-mob').classList.remove('hidden');
+            }
+        }
+
+        // Detect default preferred scheme or saved value
+        const savedTheme = localStorage.getItem('color-theme');
+        const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(savedTheme === 'dark' || (!savedTheme && userPrefersDark));
+
+        themeToggleBtn.addEventListener('click', () => {
+            applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+        themeToggleBtnMob.addEventListener('click', () => {
+            applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        // Mobile Menu Toggler
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-2xl";
+            }
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Interactive Program Matcher Quiz Logic
+        let selectedMatcherState = null;
+        function selectMatcher(type) {
+            selectedMatcherState = type;
+            const btnIdea = document.getElementById('btn-matcher-idea');
+            const btnProd = document.getElementById('btn-matcher-product');
+            const recommendationBox = document.getElementById('matcher-recommendation');
+            const recTitle = document.getElementById('matcher-recommendation-title');
+
+            if (type === 'idea') {
+                btnIdea.className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-brand-500 bg-brand-50/20 dark:bg-brand-950/20 group";
+                btnProd.className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group";
+                recTitle.innerText = "Spark (Pre-Incubation) Track";
+            } else if (type === 'product') {
+                btnProd.className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-brand-500 bg-brand-50/20 dark:bg-brand-950/20 group";
+                btnIdea.className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group";
+                recTitle.innerText = "Scale (Incubation) Track";
+            }
+            recommendationBox.classList.remove('hidden');
+        }
+
+        function resetProgramMatcher() {
+            selectedMatcherState = null;
+            document.getElementById('btn-matcher-idea').className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group";
+            document.getElementById('btn-matcher-product').className = "px-5 py-4 rounded-2xl border text-left transition-all duration-200 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 group";
+            document.getElementById('matcher-recommendation').classList.add('hidden');
+        }
+
+        function triggerApplicationFromQuiz() {
+            const track = (selectedMatcherState === 'idea') ? 'Spark' : 'Scale';
+            openApplyModal(track);
+        }
+
+        // Portfolio Category Filter logic
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.portfolio-btn');
+            
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = "portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-brand-600 text-white";
+                } else {
+                    btn.className = "portfolio-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+            });
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                    setTimeout(() => { item.style.opacity = '1'; }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Mentor scheduler handler
+        function handleMentorBooking(event) {
+            event.preventDefault();
+            const mentor = document.getElementById('mentor-select').value;
+            const date = document.getElementById('mentor-date').value;
+            const slot = document.getElementById('mentor-slot').value;
+            const subject = document.getElementById('mentor-subject').value;
+
+            // Trigger success UI notification
+            document.getElementById('mentor-booking-form').reset();
+            const successBox = document.getElementById('booking-success-alert');
+            successBox.classList.remove('hidden');
+            setTimeout(() => {
+                successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Apply Incubation Portal Modal Logic
+        const applyModal = document.getElementById('apply-modal');
+        const applyModalContent = document.getElementById('apply-modal-content');
+        let currentApplyStep = 1;
+
+        function openApplyModal(preselectedTrack = 'Spark') {
+            applyModal.classList.remove('hidden');
+            setTimeout(() => {
+                applyModalContent.classList.remove('scale-95', 'opacity-0');
+                applyModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Set track in dropdown if matching
+            const sectorSelect = document.getElementById('startup-sector');
+            if (sectorSelect && preselectedTrack !== 'Spark') {
+                sectorSelect.value = preselectedTrack;
+            }
+            goToStep(1);
+        }
+
+        function closeApplyModal() {
+            applyModalContent.classList.remove('scale-100', 'opacity-100');
+            applyModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                applyModal.classList.add('hidden');
+                // Reset form state
+                document.getElementById('apply-form').reset();
+                document.getElementById('apply-form').classList.remove('hidden');
+                document.getElementById('apply-success-pane').classList.add('hidden');
+            }, 300);
+        }
+
+        function goToStep(step) {
+            currentApplyStep = step;
+            const pane1 = document.getElementById('step-pane-1');
+            const pane2 = document.getElementById('step-pane-2');
+            const pane3 = document.getElementById('step-pane-3');
+            const label1 = document.getElementById('step-label-1');
+            const label2 = document.getElementById('step-label-2');
+            const label3 = document.getElementById('step-label-3');
+
+            pane1.classList.add('hidden');
+            pane2.classList.add('hidden');
+            pane3.classList.add('hidden');
+            label1.className = "text-slate-400";
+            label2.className = "text-slate-400";
+            label3.className = "text-slate-400";
+
+            if (step === 1) {
+                pane1.classList.remove('hidden');
+                label1.className = "text-brand-600 dark:text-brand-400 font-extrabold";
+            } else if (step === 2) {
+                pane2.classList.remove('hidden');
+                label2.className = "text-brand-600 dark:text-brand-400 font-extrabold";
+            } else if (step === 3) {
+                // Compile review summary
+                document.getElementById('summary-founder').innerText = document.getElementById('founder-name').value || 'Unspecified';
+                document.getElementById('summary-association').innerText = document.getElementById('founder-association').value || 'Unspecified';
+                document.getElementById('summary-startup').innerText = document.getElementById('startup-name').value || 'Unspecified';
+                document.getElementById('summary-sector').innerText = document.getElementById('startup-sector').value || 'Unspecified';
+
+                pane3.classList.remove('hidden');
+                label3.className = "text-brand-600 dark:text-brand-400 font-extrabold";
+            }
+        }
+
+        function handleApplySubmit(event) {
+            event.preventDefault();
+            // Perform simulated submission transition
+            document.getElementById('apply-form').classList.add('hidden');
+            document.getElementById('apply-success-pane').classList.remove('hidden');
+        }
+
+        // Policy Modal Window
+        const policyModal = document.getElementById('policy-modal');
+        const policyModalContent = document.getElementById('policy-modal-content');
+        function openPolicyModal() {
+            policyModal.classList.remove('hidden');
+            setTimeout(() => {
+                policyModalContent.classList.remove('scale-95', 'opacity-0');
+                policyModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+        function closePolicyModal() {
+            policyModalContent.classList.remove('scale-100', 'opacity-100');
+            policyModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                policyModal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
